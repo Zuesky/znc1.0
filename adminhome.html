@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZANECO Dashboard</title>
+    <link rel="stylesheet" href="adminhome.css" />
+</head>
+
+<body class="light-theme">
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="overlay">
+                    <img src="Zaneco logo.png" alt="ZANECO Logo" class="rotating-logo" />
+                </div>
+            </div>
+            <h2 class="glow-name">ZANECO Admin Control</h2>
+
+
+            <button id="themeToggle" class="theme-btn">🌙</button>
+
+            <nav>
+                <ul>
+                    <li><a href="#" class="navLink" data-page="homePage">Home</a></li>
+                    <li><a href="#" class="navLink" data-page="logPage">Log Record</a></li>
+                    <li><a href="#" class="navLink" data-page="accountPage">Account</a></li>
+                    <li><a href="#" class="navLink" data-page="backupPage">Data Backup</a></li>
+                    <li><a href="#" class="navLink" data-page="soundPage">Sound Settings</a></li>
+
+                    <li class="dept-section">
+                        <label for="adminViewDept" class="dept-label">View Department</label>
+                        <select id="adminViewDept" class="dept-select">
+                            <option value="" selected disabled>Select Department...</option>
+                            <option value="OGM">OGM</option>
+                            <option value="CPD">CPD</option>
+                            <option value="DAS">DAS</option>
+                            <option value="BAC">BAC</option>
+                            <option value="FSD">FSD</option>
+                            <option value="HR">HR</option>
+                            <option value="ISD">ISD</option>
+                            <option value="AUD">AUD</option>
+                            <option value="TSD">TSD</option>
+                        </select>
+                    </li>
+
+                    <!-- REMOVED QUICK BACKUP DROPDOWN -->
+                </ul>
+            </nav>
+
+            <div class="logout-container">
+                <a href="#" class="navLink logout-btn" id="logoutBtn">Logout</a>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <section id="homePage" class="page">
+                <header>
+                    <h1>Archive Chart Data Department </h1>
+                    <!-- Subtitle removed -->
+                </header>
+
+                <div class="content-panel">
+                    <div class="chart-wrapper">
+                        <canvas id="archiveChart"></canvas>
+                    </div>
+                </div>
+
+
+            </section>
+
+            <!-- BACKUP PAGE -->
+            <section id="backupPage" class="page hidden">
+                <header>
+                    <h1>System Backup & Restore</h1>
+                    <span class="header-details">Secure and Recover your data</span>
+                </header>
+
+                <!-- DOWNLOAD SECTION -->
+                <h2 style="margin: 20px 0 10px 0; border-bottom: 1px solid #ccc; padding-bottom: 5px;">Download Backup
+                </h2>
+                <div class="backup-container">
+                    <div class="backup-card" id="backupDeptBtn">
+                        <div class="icon">📂</div>
+                        <h3>Department Data</h3>
+                        <p>Backup all department accounts and documents.</p>
+                        <button class="cyber-btn">Download .JSON</button>
+                    </div>
+
+                    <div class="backup-card" id="backupAdminBtn">
+                        <div class="icon">🛡️</div>
+                        <h3>Admin Data</h3>
+                        <p>Backup admin accounts, logs, and settings.</p>
+                        <button class="cyber-btn">Download .JSON</button>
+                    </div>
+
+                    <div class="backup-card highlight" id="backupAllBtn">
+                        <div class="icon">💾</div>
+                        <h3>Full System</h3>
+                        <p>Complete backup of all admin and department data.</p>
+                        <button class="cyber-btn primary">Download All</button>
+                    </div>
+                </div>
+
+                <!-- RESTORE SECTION -->
+                <h2 style="margin: 40px 0 10px 0; border-bottom: 1px solid #ccc; padding-bottom: 5px; color: #dc3545;">
+                    Restoration Zone</h2>
+                <div class="backup-container">
+
+                    <!-- Restore Dept -->
+                    <div class="backup-card" style="border-color: #dc3545;">
+                        <div class="icon" style="filter: hue-rotate(150deg);">📂</div>
+                        <h3>Restore Dept Data</h3>
+                        <p>Upload .JSON to restore department records.</p>
+                        <input type="file" id="restoreDeptFile" accept=".json"
+                            style="margin-bottom: 10px; width: 100%;">
+                        <button class="cyber-btn" id="restoreDeptBtn" style="background-color: #dc3545;">Restore
+                            Dept</button>
+                    </div>
+
+                    <!-- Restore Admin -->
+                    <div class="backup-card" style="border-color: #dc3545;">
+                        <div class="icon" style="filter: hue-rotate(150deg);">🛡️</div>
+                        <h3>Restore Admin Data</h3>
+                        <p>Upload .JSON to restore admin settings.</p>
+                        <input type="file" id="restoreAdminFile" accept=".json"
+                            style="margin-bottom: 10px; width: 100%;">
+                        <button class="cyber-btn" id="restoreAdminBtn" style="background-color: #dc3545;">Restore
+                            Admin</button>
+                    </div>
+
+                    <!-- Restore All -->
+                    <div class="backup-card highlight" style="border-color: #dc3545;">
+                        <div class="icon" style="filter: hue-rotate(150deg);">💾</div>
+                        <h3>Restore Full System</h3>
+                        <p>Upload .JSON to restore EVERYTHING.</p>
+                        <input type="file" id="restoreAllFile" accept=".json" style="margin-bottom: 10px; width: 100%;">
+                        <button class="cyber-btn primary" id="restoreAllBtn" style="background-color: #c82333;">Restore
+                            All</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- LOG PAGE -->
+            <section id="logPage" class="page hidden">
+                <header>
+                    <h1>Login Logs</h1>
+                    <span class="header-details">Monitor Department Logins</span>
+                </header>
+
+                <div class="controls-bar">
+                    <input type="text" id="logSearchInput" placeholder="🔍 Search user/role..." class="cyber-input"
+                        style="width: 200px;" />
+
+                    <!-- NEW: Date Filters -->
+                    <div class="date-filters" style="display: flex; gap: 10px; align-items: center;">
+                        <select id="filterMonth" class="cyber-input" style="width: 100px; padding: 10px;">
+                            <option value="">Month</option>
+                            <option value="1">Jan</option>
+                            <option value="2">Feb</option>
+                            <option value="3">Mar</option>
+                            <option value="4">Apr</option>
+                            <option value="5">May</option>
+                            <option value="6">Jun</option>
+                            <option value="7">Jul</option>
+                            <option value="8">Aug</option>
+                            <option value="9">Sep</option>
+                            <option value="10">Oct</option>
+                            <option value="11">Nov</option>
+                            <option value="12">Dec</option>
+                        </select>
+                        <input type="number" id="filterDay" placeholder="Day" class="cyber-input" style="width: 70px;"
+                            min="1" max="31">
+                        <input type="number" id="filterYear" placeholder="Year" class="cyber-input" style="width: 90px;"
+                            min="2020" max="2099">
+                        <button id="clearDateFilter" class="modal-action" style="padding: 10px;">✖</button>
+                    </div>
+
+                    <!-- Archive Button -->
+                    <button id="exportLogsBtn" class="cyber-btn"
+                        style="width: auto; padding: 10px 20px; font-size: 0.9rem; margin-left: 20px;">
+                        📥 Archive Results
+                    </button>
+
+                    <!-- Reset Button -->
+                    <button id="resetLogsBtn" class="cyber-btn"
+                        style="width: auto; padding: 10px 20px; font-size: 0.9rem; margin-left: 10px; background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);">
+                        🗑️ Reset Logs
+                    </button>
+
+                    <div class="log-stats">Total: <span id="logCount">0</span></div>
+                </div>
+
+                <div class="table-section" style="margin-top: 20px;">
+                    <table id="logTable">
+                        <thead>
+                            <tr>
+                                <th>Status</th>
+                                <th>Account/User</th>
+                                <th>Role</th>
+                                <th>Login Time</th>
+                                <th>Logout Time</th>
+                                <th>Duration</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- ACCOUNT PAGE -->
+            <section id="accountPage" class="page hidden">
+                <header>
+                    <h1>Account Management</h1>
+                    <span class="welcome">Welcome Admin</span>
+                </header>
+
+                <div class="account-container">
+
+                    <!-- FORM -->
+                    <div class="form-section">
+                        <h3>Manage Accounts</h3>
+
+                        <input type="text" id="idInput" placeholder="ID" readonly
+                            style="background-color: #e9ecef; cursor: not-allowed;">
+                        <div id="inputContainer">
+                            <input type="text" id="departmentUserInput" placeholder="Admin Username">
+                            <select id="deptDropdown"
+                                style="display:none; width: 100%; padding: 10px; border-radius: 6px; border: 1px solid #ccc; background-color: #f8f9fa;">
+                                <option value="" disabled selected>Select Department</option>
+                                <option value="OGM">OGM</option>
+                                <option value="CPD">CPD</option>
+                                <option value="DAS">DAS</option>
+                                <option value="BAC">BAC</option>
+                                <option value="FSD">FSD</option>
+                                <option value="HR">HR</option>
+                                <option value="ISD">ISD</option>
+                                <option value="AUD">AUD</option>
+                                <option value="TSD">TSD</option>
+                            </select>
+                        </div>
+                        <input type="password" id="passwordInput" placeholder="Password">
+
+                        <div class="buttons">
+                            <button class="modal-action" id="addBtn">Add</button>
+                            <button class="modal-action" id="editBtn">Edit</button>
+                            <button class="modal-action" id="removeBtn">Remove</button>
+                            <button class="modal-action" id="clearBtn" style="background-color: #6c757d;">Clear</button>
+                        </div>
+
+                        <div class="radio-selection">
+                            <label><input type="radio" name="accountType" value="department" checked>
+                                Department Account</label>
+                            <label><input type="radio" name="accountType" value="admin">
+                                Admin Account</label>
+                        </div>
+
+                        <input type="text" id="searchInput" placeholder="Search by ID / Department / User">
+                    </div>
+
+                    <!-- TABLE -->
+                    <div class="table-section">
+                        <h3>Department Accounts</h3>
+                        <table id="deptTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Department</th>
+                                    <th>Password</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+
+                        <h3>Admin Accounts</h3>
+                        <table id="adminTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>User</th>
+                                    <th>Password</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- SOUND PAGE -->
+            <section id="soundPage" class="page hidden">
+                <header>
+                    <h1>Sound Configuration</h1>
+                    <span class="header-details">Customize Admin Alerts</span>
+                </header>
+
+                <div class="content-panel"
+                    style="max-width: 800px; margin: 0 auto; padding: 20px; background: rgba(0,0,0,0.05); border-radius: 12px; height: 75vh; overflow-y: auto;">
+
+                    <!-- 1. ADMIN ACTION -->
+                    <div class="sound-group" data-key="adminAction">
+                        <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 15px;">Admin
+                            Action Sound</h3>
+                        <div style="display: flex; gap: 30px; align-items: start;">
+                            <div style="flex: 1;">
+                                <label style="display: block; cursor: pointer; margin-bottom: 10px;">
+                                    <input type="radio" name="adminAction_choice" value="default" checked>
+                                    <strong>Default:</strong> Sci-Fi Blip
+                                </label>
+                                <label style="display: block; cursor: pointer;">
+                                    <input type="radio" name="adminAction_choice" value="custom">
+                                    <strong>Custom:</strong> Upload File
+                                </label>
+                            </div>
+                            <div class="custom-panel" style="flex: 1; display: none;">
+                                <input type="file" accept="audio/*" class="sound-upload">
+                                <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Max 2MB (MP3/WAV)</p>
+                            </div>
+                            <div style="flex: 0 0 100px;">
+                                <button class="modal-action test-btn"
+                                    style="width: 100%; background: #17a2b8;">Test</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. LOGIN SUCCESS -->
+                    <div class="sound-group" data-key="loginSuccess" style="margin-top: 40px;">
+                        <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 15px;">Login
+                            Success Sound</h3>
+                        <div style="display: flex; gap: 30px; align-items: start;">
+                            <div style="flex: 1;">
+                                <label style="display: block; cursor: pointer; margin-bottom: 10px;">
+                                    <input type="radio" name="loginSuccess_choice" value="default" checked>
+                                    <strong>Default:</strong> Success Chime
+                                </label>
+                                <label style="display: block; cursor: pointer;">
+                                    <input type="radio" name="loginSuccess_choice" value="custom">
+                                    <strong>Custom:</strong> Upload File
+                                </label>
+                            </div>
+                            <div class="custom-panel" style="flex: 1; display: none;">
+                                <input type="file" accept="audio/*" class="sound-upload">
+                                <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Max 2MB (MP3/WAV)</p>
+                            </div>
+                            <div style="flex: 0 0 100px;">
+                                <button class="modal-action test-btn"
+                                    style="width: 100%; background: #17a2b8;">Test</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. FORGOT PASSWORD -->
+                    <div class="sound-group" data-key="forgotPass" style="margin-top: 40px;">
+                        <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 15px;">Forgot
+                            Password Sound</h3>
+                        <div style="display: flex; gap: 30px; align-items: start;">
+                            <div style="flex: 1;">
+                                <label style="display: block; cursor: pointer; margin-bottom: 10px;">
+                                    <input type="radio" name="forgotPass_choice" value="default" checked>
+                                    <strong>Default:</strong> Alert Beep
+                                </label>
+                                <label style="display: block; cursor: pointer;">
+                                    <input type="radio" name="forgotPass_choice" value="custom">
+                                    <strong>Custom:</strong> Upload File
+                                </label>
+                            </div>
+                            <div class="custom-panel" style="flex: 1; display: none;">
+                                <input type="file" accept="audio/*" class="sound-upload">
+                                <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Max 2MB (MP3/WAV)</p>
+                            </div>
+                            <div style="flex: 0 0 100px;">
+                                <button class="modal-action test-btn"
+                                    style="width: 100%; background: #17a2b8;">Test</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. TYPING / FILL -->
+                    <div class="sound-group" data-key="typingSound" style="margin-top: 40px;">
+                        <h3 style="border-bottom: 2px solid #ccc; padding-bottom: 5px; margin-bottom: 15px;">Typing /
+                            Input Fill Sound</h3>
+                        <div style="display: flex; gap: 30px; align-items: start;">
+                            <div style="flex: 1;">
+                                <label style="display: block; cursor: pointer; margin-bottom: 10px;">
+                                    <input type="radio" name="typingSound_choice" value="default" checked>
+                                    <strong>Default:</strong> Soft Click
+                                </label>
+                                <label style="display: block; cursor: pointer;">
+                                    <input type="radio" name="typingSound_choice" value="custom">
+                                    <strong>Custom:</strong> Upload File
+                                </label>
+                            </div>
+                            <div class="custom-panel" style="flex: 1; display: none;">
+                                <input type="file" accept="audio/*" class="sound-upload">
+                                <p style="font-size: 0.8rem; color: #666; margin-top: 5px;">Max 2MB (MP3/WAV)</p>
+                            </div>
+                            <div style="flex: 0 0 100px;">
+                                <button class="modal-action test-btn"
+                                    style="width: 100%; background: #17a2b8;">Test</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 50px; text-align: center;">
+                        <button id="saveAllSoundsBtn" class="modal-action"
+                            style="background-color: #28a745; color: white; padding: 12px 30px; font-size: 1.1rem;">Save
+                            All Sound Settings</button>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal" id="confirmModal">
+        <div class="modal-content">
+            <p id="modalMessage">Are you sure?</p>
+            <div class="modal-buttons">
+                <button class="modal-action" id="confirmYes">Yes</button>
+                <button class="modal-action" id="confirmNo">No</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION -->
+    <div id="notification" class="hidden"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="adminhome.js"></script>
+</body>
+
+</html>

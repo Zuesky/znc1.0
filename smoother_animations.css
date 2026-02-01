@@ -1,0 +1,57 @@
+/* ======================= SMOOTHER PAGE TRANSITIONS ======================= */
+
+/* 1. Base Page Animation Class */
+.page-enter-active {
+    /* Duration 0.8s, soft ease-out */
+    animation: smoothFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes smoothFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.99);
+        /* Subtle movement */
+        filter: blur(5px);
+        /* Soft blur */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* 2. Staggered Children Animations */
+.page-enter-active>* {
+    opacity: 0;
+    animation: staggeredFadeIn 0.6s ease-out forwards;
+}
+
+.page-enter-active>*:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.page-enter-active>*:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.page-enter-active>*:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.page-enter-active>*:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+@keyframes staggeredFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

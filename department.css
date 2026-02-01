@@ -1,0 +1,1247 @@
+/* ======================= THEME VARIABLES ======================= */
+
+:root {
+    --bg: #0f1217;
+    --panel: #151a22;
+    --border: #25519800;
+    --text: #ffffff;
+    --muted: #00ff5e;
+    --accent: #0b88ff;
+    --accent-2: #7cffc4;
+    --danger: #ff6b6b;
+    --warning: #ffb86b;
+    --success: #49d17d;
+    --radius: 14px;
+    --input-bg: #c2c2c2f3;
+    --hover-bg: rgba(255, 255, 255, 0);
+}
+
+html[data-theme="light"] {
+    --bg: #ffffff;
+    --panel: #ffffff;
+    --border: #cccccc;
+    --text: #000000;
+    --muted: #333333;
+    --accent: #000000;
+    /* Main accent black as requested for text, buttons might stay styled */
+    --accent-2: #0fd38a;
+    --danger: #d54848;
+    --warning: #d48a2a;
+    --success: #2ca866;
+    --input-bg: #f5f5f5;
+    --hover-bg: rgba(0, 0, 0, 0.1);
+}
+
+html[data-theme="light"] .large-header {
+    display: none !important;
+}
+
+/* ======================= BACKGROUND IMAGE ======================= */
+.large-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #33333300;
+    overflow: hidden;
+    background-size: cover;
+    background-position: center center;
+    z-index: -1;
+    background-image: url('demo-1-bg.jpg');
+    transition: opacity 0.5s ease;
+}
+
+.large-header.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+@media only screen and (max-width : 1080px) {
+    .demo-1 .main-title {
+        font-size: 3em;
+    }
+}
+
+/* ======================= BASE LAYOUT ======================= */
+
+
+body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    transition: background 0.3s, color 0.3s;
+}
+
+
+/* ======================= SIDEBAR ======================= */
+
+
+/* Sidebar */
+
+.sidebar {
+    width: 250px;
+    background: linear-gradient(180deg, #ff6e6100, #ffffff00, #ffffff00, #ffffff00);
+    padding: 10px;
+    /* REDUCED PADDING */
+    box-shadow: 0 0 15px rgb(0, 0, 0);
+    flex-shrink: 0;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin: 10px 0;
+    /* REDUCED MARGIN */
+    font-size: 1.3rem;
+    /* SLIGHTLY SMALLER FONT */
+    color: #fff;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+
+/* Logo */
+
+.logo img {
+    width: 80px;
+    /* SLIGHTLY SMALLER LOGO */
+    display: block;
+    margin: 0 auto 10px;
+    /* REDUCED BOTTOM MARGIN */
+    transition: transform 0.5s ease;
+}
+
+
+/* Navigation links */
+
+.navLink {
+    display: block;
+    padding: 8px 12px;
+    /* REDUCED VERTICAL PADDING */
+    margin: 4px 0;
+    /* REDUCED VERTICAL MARGIN */
+    text-decoration: none;
+    color: #fff;
+    font-weight: bold;
+    border-radius: 6px;
+    /* SLIGHTLY SMALLER BORDER RADIUS */
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+
+/* Buttons (Affects themeToggle) */
+
+button {
+    padding: 8px 12px;
+    /* REDUCED PADDING */
+    margin: 5px 0;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(45deg, #ff6f61, #ffcc00);
+    color: #000;
+    transition: all 0.3s ease;
+}
+
+
+/* Theme Toggle Button Specific Adjustments */
+
+#themeToggle {
+    margin-top: 10px;
+    /* REDUCED TOP MARGIN */
+    /* Kept width: 100% from previous code for full width */
+}
+
+
+/* Horizontal Rule Separation */
+
+hr {
+    border-color: rgba(255, 255, 255, 0.3);
+    margin: 15px 0;
+    /* REDUCED MARGIN */
+}
+
+
+/* Selected row style (Unchanged but included for context) */
+
+.selected {
+    border: 2px solid #00ccff;
+    outline: 2px solid #00ccff;
+}
+
+
+/* Page system styles (Unchanged but included for context) */
+
+.page {
+    position: absolute;
+    top: 10px;
+    /* REDUCED TOP/BOTTOM/LEFT/RIGHT FOR PAGES */
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    opacity: 1;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+
+/* ======================= BRAND ======================= */
+
+.brand.overlay {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1000px;
+}
+
+.rotating-logo {
+    width: 250px;
+    height: 250px;
+    object-fit: contain;
+    border-radius: 50%;
+    animation: spin-3d 5s linear infinite;
+}
+
+@keyframes spin-3d {
+    0% {
+        transform: rotateY(0deg);
+    }
+
+    100% {
+        transform: rotateY(360deg);
+    }
+}
+
+
+/* ======================= MENU ======================= */
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.menu-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 20px;
+}
+
+.menu-item {
+    padding: 10px 14px;
+    border-radius: 12px;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    color: var(--text);
+    transition: 150ms;
+    cursor: pointer;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.menu-item:hover {
+    background: var(--hover-bg);
+}
+
+.menu-item.active {
+    background: rgba(11, 136, 255, 0.15);
+    /* Uses accent color low opacity */
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+/* ======================= CONTENT ======================= */
+
+.content {
+    padding: 24px;
+    overflow-y: auto;
+    position: relative;
+    /* Creates context for .page absolute positioning */
+    height: 100%;
+    box-sizing: border-box;
+}
+
+/* ======================= TABLE (Consolidated) ======================= */
+
+.table-wrap {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 14px;
+    border-radius: var(--radius);
+    margin-top: 12px;
+    overflow-x: auto;
+}
+
+table,
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--panel);
+    /* FIX: Uses variable instead of white */
+    color: var(--text);
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid var(--border);
+    /* FIX: Uses variable instead of #ccc */
+    text-align: left;
+}
+
+th {
+    color: var(--muted);
+    font-weight: 600;
+    border-bottom: 2px solid var(--border);
+}
+
+
+/* Link colors inside tables */
+
+table a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+
+/* ======================= FORMS & INPUTS ======================= */
+
+input[type="text"],
+input[type="date"],
+input[type="time"],
+input[type="file"],
+textarea,
+select {
+    background: var(--input-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+
+/* Placeholder color */
+
+::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+
+/* ======================= SECTIONS ======================= */
+
+#sentSection,
+#receiveSection,
+#trackSection,
+#archiveSection,
+#dashboardSection {
+    background-color: var(--panel);
+    border-radius: 8px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    margin-bottom: 20px;
+}
+
+/* Stats Cards */
+.stats-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+    border-color: var(--accent);
+}
+
+.stat-card h3 {
+    margin: 0 0 10px 0;
+    color: var(--muted);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.stat-card p {
+    font-size: 2.5rem;
+    font-weight: bold;
+    margin: 0;
+    color: var(--accent);
+}
+
+/* Checkbox groups */
+
+.checkbox-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    color: var(--text);
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--accent);
+}
+
+
+/* Date & Time inputs wrapper */
+
+.datetime {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    margin: 15px 0;
+}
+
+.datetime label {
+    display: flex;
+    flex-direction: column;
+    font-size: 14px;
+    gap: 4px;
+    color: var(--muted);
+}
+
+
+/* Buttons */
+
+button,
+.btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+#sendBtn,
+.searchbar-container button {
+    background-color: var(--accent);
+    color: #fff;
+}
+
+#sendBtn:hover,
+.searchbar-container button:hover {
+    filter: brightness(1.1);
+}
+
+#addFileBtn {
+    background-color: var(--accent-2);
+    color: #000;
+    /* Dark text for light green button */
+}
+
+#addFileBtn:hover {
+    filter: brightness(0.9);
+}
+
+
+/* File section */
+
+.file-section {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--bg);
+    /* Slightly darker than panel */
+}
+
+
+/* ======================= STATUS PILLS ======================= */
+
+.status-pill {
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-accepted {
+    color: var(--success);
+    border: 1px solid var(--success);
+    background: rgba(73, 209, 125, 0.1);
+}
+
+.status-declined {
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    background: rgba(255, 107, 107, 0.1);
+}
+
+.status-pending {
+    color: var(--warning);
+    border: 1px solid var(--warning);
+    background: rgba(255, 184, 107, 0.1);
+}
+
+.status-received {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    background: rgba(11, 136, 255, 0.1);
+}
+
+
+/* ======================= SEARCH BAR ======================= */
+
+.searchbar-container {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    margin-bottom: 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 8px 10px;
+    border-radius: 12px;
+    width: fit-content;
+}
+
+.searchbar-container input {
+    border: none;
+    background: transparent;
+    min-width: 250px;
+}
+
+
+/* ====================== NOTIFICATIONS ====================== */
+
+#notificationSection {
+    display: none;
+    padding: 20px;
+    background-color: var(--panel);
+    height: 100%;
+    border-radius: 8px;
+}
+
+.notification-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background-color: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.notification-item:hover {
+    border-color: var(--accent);
+    background-color: var(--hover-bg);
+}
+
+.notification-item.unread::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background-color: var(--danger);
+    border-radius: 50%;
+    margin-right: 12px;
+}
+
+.notification-item .message {
+    flex: 1;
+    font-size: 14px;
+}
+
+.notification-item .time {
+    font-size: 12px;
+    color: var(--muted);
+    margin-left: 12px;
+}
+
+
+/* ======================= CHART ======================= */
+
+.chart-container {
+    width: 100%;
+    max-width: 1200px;
+    height: 400px;
+    position: relative;
+}
+
+
+/* Responsive */
+
+@media (max-width: 768px) {
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+        /* Add mobile toggle logic if needed */
+    }
+
+    .datetime {
+        flex-direction: column;
+        gap: 10px;
+        align-items: flex-start;
+    }
+}
+
+/* ======================= SENT PAGE REDESIGN ======================= */
+
+.sent-container {
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    /* Reduced sidebar width */
+    gap: 40px;
+    /* Increased gap */
+    height: 100%;
+}
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 2rem;
+    color: #fff;
+}
+
+.page-header p {
+    margin: 5px 0 0;
+    color: #00ffcc;
+    font-size: 0.9rem;
+}
+
+/* Green header subtext */
+
+/* LABELS */
+.section-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #3b82f6;
+    /* Blue label for main form */
+    font-size: 1rem;
+}
+
+.green-label {
+    color: #4ade80;
+    /* Green label for Date/Time */
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.green-title {
+    color: #4ade80;
+    /* Green sidebar titles */
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    margin-top: 0;
+}
+
+/* MAIN FORM INPUTS */
+textarea#description {
+    background: #c2c2c2;
+    /* Light grey background like image */
+    color: #333;
+    border: none;
+    border-radius: 6px;
+    padding: 15px;
+    font-size: 1rem;
+    resize: none;
+}
+
+/* FILE UPLOAD */
+.file-drop-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    border: 2px dashed #3b82f6;
+    /* Blue dashed border */
+    border-radius: 8px;
+    background: transparent;
+    text-align: center;
+    cursor: pointer;
+}
+
+.file-drop-area:hover {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.file-msg {
+    color: #fff;
+    font-weight: bold;
+}
+
+.file-input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+}
+
+/* ACTIONS ROW (Buttons + DateTime) */
+.form-actions-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+    align-items: end;
+}
+
+/* Buttons Section */
+.actions-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn-realtime {
+    background: transparent;
+    border: 1px solid #3b82f6;
+    color: #3b82f6;
+    padding: 12px;
+    border-radius: 8px;
+    /* Rounded pill style */
+    text-transform: uppercase;
+    font-weight: bold;
+    width: 200px;
+    /* specific width like image */
+    text-align: center;
+}
+
+.btn-realtime:hover {
+    background: rgba(59, 130, 246, 0.1);
+}
+
+.btn-send {
+    background: #007bff;
+    /* Solid Blue */
+    color: white;
+    border: none;
+    padding: 15px;
+    border-radius: 8px;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 1.1rem;
+    width: 200px;
+    box-shadow: 0 0 15px rgba(0, 123, 255, 0.5);
+}
+
+.btn-send:hover {
+    background: #0056b3;
+}
+
+/* Inputs Section */
+.actions-inputs {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.dt-group {
+    flex: 1;
+}
+
+.input-wrapper {
+    background: #c2c2c2;
+    border-radius: 6px;
+    padding: 2px;
+}
+
+/* ======================= CUSTOM THEME OVERRIDES ======================= */
+html[data-theme="custom"] {
+    --bg: transparent;
+    /* No background color to let image show */
+    --panel: rgba(0, 0, 0, 0.2);
+    /* High transparency for panels */
+    --text: var(--text-color-custom, #ffffff);
+    --border: rgba(255, 255, 255, 0.3);
+}
+
+html[data-theme="custom"] body {
+    background-image: var(--bg-image-custom);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}
+
+html[data-theme="custom"] .large-header {
+    display: none !important;
+    /* Hide canvas background in custom mode */
+}
+
+/* ======================= THEME MODAL ======================= */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background-color: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 30px;
+    width: 400px;
+    max-width: 90%;
+    color: var(--text);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.5rem;
+}
+
+.close-modal {
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--muted);
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 0;
+}
+
+.theme-options {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.theme-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    color: var(--text);
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.theme-btn.active {
+    border-color: var(--accent);
+    background: rgba(11, 136, 255, 0.2);
+    box-shadow: 0 0 10px rgba(11, 136, 255, 0.4);
+}
+
+#customSettings {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    margin-top: 20px;
+    display: none;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+}
+
+.color-input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#customTextColor {
+    width: 50px;
+    height: 40px;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    background: none;
+}
+
+.input-wrapper input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: inherit;
+    outline: none;
+    padding: 8px;
+}
+
+/* SIDEBAR */
+.form-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+
+
+.mt-4 {
+    margin-top: 30px;
+}
+
+
+/* Checkboxes */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.checkbox-group input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #fff;
+    /* White check */
+    background: #fff;
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .sent-container {
+        grid-template-columns: 1fr;
+    }
+
+    .form-actions-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.dt-item label {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.dt-item input {
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--input-bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    border-radius: 6px;
+}
+
+/* Buttons */
+.btn-primary {
+    background: var(--accent);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 10px rgba(11, 136, 255, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(11, 136, 255, 0.4);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    width: 100%;
+    padding: 10px;
+    border-radius: var(--radius);
+}
+
+.btn-secondary:hover {
+    background: rgba(11, 136, 255, 0.1);
+}
+
+/* Responsive Redesign */
+@media (max-width: 900px) {
+    .sent-container {
+        grid-template-columns: 1fr;
+        /* Stack on tablet/mobile */
+        height: auto;
+    }
+
+    .form-sidebar {
+        order: -1;
+        /* Optional: Keep sidebar on top? No, usually bottom is valid too. Let's keep normally flow */
+    }
+
+    .datetime-group {
+        flex-direction: row;
+        /* Horizontal on mobile for better space usage? Or keep stack. Stack is safer. */
+    }
+}
+
+/* ======================= LIGHT MODE TEXT OVERRIDES ======================= */
+html[data-theme="light"] .page-header h1,
+html[data-theme="light"] .page-header p,
+html[data-theme="light"] .section-label,
+html[data-theme="light"] .green-label,
+html[data-theme="light"] .green-title,
+html[data-theme="light"] .file-msg,
+html[data-theme="light"] .checkbox-group label {
+    color: #000000 !important;
+}
+
+/* ======================= PAGE LOADER ======================= */
+/* ======================= SMOOTHER PAGE TRANSITIONS ======================= */
+
+/* 1. Base Page Animation Class */
+.page-enter-active {
+    /* Duration 0.8s, soft ease-out */
+    animation: smoothFadeInUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes smoothFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.99);
+        /* Subtle movement */
+        filter: blur(5px);
+        /* Soft blur */
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* 2. Staggered Children Animations */
+.page-enter-active>* {
+    opacity: 0;
+    animation: staggeredFadeIn 0.6s ease-out forwards;
+}
+
+.page-enter-active>*:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.page-enter-active>*:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.page-enter-active>*:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.page-enter-active>*:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+@keyframes staggeredFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ======================= ARCHIVE SEARCH REDESIGN ======================= */
+
+.archive-header {
+    margin-bottom: 20px;
+}
+
+.archive-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    backdrop-filter: blur(5px);
+}
+
+/* Search Input Wrapper */
+.search-wrapper {
+    position: relative;
+    flex: 2;
+    min-width: 250px;
+}
+
+.search-wrapper .search-icon {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.search-wrapper input {
+    width: 100%;
+    padding: 12px 12px 12px 40px;
+    /* Space for icon */
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+.search-wrapper input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 10px rgba(11, 136, 255, 0.2);
+    background: rgba(0, 0, 0, 0.4);
+}
+
+/* Date Filters */
+.date-filters {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex: 3;
+    justify-content: flex-end;
+}
+
+.date-filters select,
+.date-filters input {
+    background: rgba(0, 0, 0, 0.2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px;
+    border-radius: 8px;
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+.date-filters select {
+    width: 100px;
+    cursor: pointer;
+}
+
+.date-filters input {
+    width: 80px;
+}
+
+.date-filters select:focus,
+.date-filters input:focus {
+    border-color: var(--accent);
+}
+
+/* Clear Button */
+.btn-clear {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.btn-clear:hover {
+    background: var(--danger);
+    border-color: var(--danger);
+    color: white;
+    transform: rotate(90deg);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .archive-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .date-filters {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+    }
+}

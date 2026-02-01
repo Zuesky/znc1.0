@@ -1,0 +1,56 @@
+/* ======================= MODERN PAGE TRANSITIONS ======================= */
+
+/* 1. Base Page Animation Class */
+.page-enter-active {
+    animation: modernFadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes modernFadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px) scale(0.98);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+/* 2. Staggered Children Animations (Optional elegance) */
+/* When a page has the active class, stagger its direct containers */
+.page-enter-active>* {
+    opacity: 0;
+    /* Star hidden */
+    animation: staggeredFadeIn 0.5s ease-out forwards;
+}
+
+.page-enter-active>*:nth-child(1) {
+    animation-delay: 0.1s;
+}
+
+.page-enter-active>*:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.page-enter-active>*:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.page-enter-active>*:nth-child(4) {
+    animation-delay: 0.4s;
+}
+
+@keyframes staggeredFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

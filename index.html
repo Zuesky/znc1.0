@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ZANECO Cyberpunk Portal</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <canvas id="particles"></canvas>
+
+    <button id="themeToggle" class="theme-btn">🌙</button>
+
+    <!-- Department Login -->
+    <div class="container fade" id="container">
+        <div class="form-container">
+            <form>
+                <h1>Department</h1>
+                <input type="text" placeholder="User" />
+                <div class="password-wrapper">
+                    <input type="password" id="deptPassword" placeholder="Password" />
+                    <span id="togglePassword" class="toggle-icon">👁️</span>
+                </div>
+                <a id="forgot">Forgot password?</a>
+                <button id="deptLogin" type="button">Login</button>
+                <button id="goAdmin" class="ghost small-btn" type="button">Admin</button>
+            </form>
+        </div>
+
+        <div class="overlay">
+            <img src="Zaneco logo.png" alt="Logo" class="rotating-logo" />
+        </div>
+    </div>
+
+    <!-- Admin Login -->
+    <div class="container fade hidden" id="adminContainer">
+        <div class="form-container">
+            <form>
+                <h1>Admin Login</h1>
+                <input type="text" placeholder="Admin Name" />
+                <input type="password" placeholder="Password" />
+                <button id="adminLogin" type="button">Login</button>
+                <button id="goDepartment" class="ghost small-btn" type="button">Department</button>
+            </form>
+        </div>
+
+        <div class="overlay">
+            <img src="Zaneco logo.png" alt="Logo" class="rotating-logo" />
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Department Dashboard</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="department.css" />
+
+    <!-- Chart.js (needed for the chart) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div id="large-header" class="large-header">
+        <canvas id="demo-canvas"></canvas>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand overlay">
+            <img src="Zaneco logo.png" alt="ZANECO Logo" class="rotating-logo" />
+        </div>
+
+        <nav class="menu">
+            <!-- SPECIAL ADMIN BACK BUTTON -->
+            <a href="#" id="backToAdminBtn" class="menu-item"
+                style="display:none; background: linear-gradient(90deg, #ff4444, #b90000); color: white; border: 1px solid #ff4444; font-weight: bold; margin-bottom: 20px; box-shadow: 0 0 10px #ff4444;">
+                <span>⬅ Back to Admin</span>
+            </a>
+
+            <a href="#" class="menu-item active" data-page="dashboardSection"><span>Dashboard</span></a>
+            <a href="#" class="menu-item" data-page="sentSection"><span>Sent</span></a>
+            <a href="#" class="menu-item" data-page="receiveSection"><span>Receive</span></a>
+            <a href="#" class="menu-item" data-page="trackSection"><span>Track</span></a>
+            <a href="#" class="menu-item" data-page="archiveSection"><span>Archive</span></a>
+            <a href="#" class="menu-item" data-page="notificationSection"><span>Notification</span></a>
+            <a href="#" class="menu-item" data-page="logoutSection"><span>Log Out</span></a>
+        </nav>
+
+        <div class="menu-footer">
+            <div class="toggles">
+                <button id="themeToggle" class="menu-item" type="button"><span>Theme</span></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="content">
+        <!-- DASHBOARD -->
+        <section id="dashboardSection" class="main-content page">
+            <header>
+                <h1 id="welcomeHeader">Welcome (Department Name)</h1>
+            </header>
+            <div class="stats-container">
+                <div class="stat-card">
+                    <h3>Received</h3>
+                    <p id="countReceived">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Sent</h3>
+                    <p id="countSent">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Archive</h3>
+                    <p id="countArchive">0</p>
+                </div>
+            </div>
+
+            <section class="chart-section">
+                <div class="chart-container">
+                    <canvas id="departmentChart"></canvas>
+                </div>
+                <h2 id="chartLabel" style="text-align: center; margin-top: 20px; color: var(--text);">Data Chart OF
+                    (User)</h2>
+            </section>
+        </section>
+
+        <!-- SENT -->
+        <section id="sentSection" class="page" style="display:none;">
+            <header class="page-header">
+                <h1>Send Document</h1>
+                <p>Create and dispatch a new document to other departments.</p>
+            </header>
+
+            <div class="sent-container">
+                <!-- Left Column: Form & Actions -->
+                <div class="form-main">
+                    <!-- Top Row: Description -->
+                    <div class="form-group">
+                        <label class="section-label" for="description">Document Name / Description</label>
+                        <textarea id="description" rows="4"
+                            placeholder="Enter details about the document..."></textarea>
+                    </div>
+
+                    <!-- Middle Row: File Upload -->
+                    <div class="form-group file-upload-group">
+                        <label class="section-label">Attach PDF File</label>
+                        <div class="file-drop-area">
+                            <span class="file-msg">Drag & drop or click to upload PDF (Max 5 files)</span>
+                            <input type="file" id="newFile" accept=".pdf" class="file-input" multiple />
+                        </div>
+                        <ul id="fileList" class="file-list"></ul>
+                    </div>
+
+                    <!-- Bottom Row: Buttons & Date/Time -->
+                    <div class="form-actions-row">
+                        <!-- Buttons Column -->
+                        <div class="actions-buttons">
+                            <button type="button" id="setRealTimeBtn" class="btn-realtime">Set Real Time</button>
+                            <button id="sendBtn" class="btn-send">SEND DOCUMENT</button>
+                        </div>
+
+                        <!-- Date/Time Inputs Column -->
+                        <div class="actions-inputs">
+                            <div class="dt-group">
+                                <label class="green-label">Date</label>
+                                <div class="input-wrapper">
+                                    <input type="date" id="date">
+                                </div>
+                            </div>
+                            <div class="dt-group">
+                                <label class="green-label">Time</label>
+                                <div class="input-wrapper">
+                                    <input type="time" id="time">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Sidebar Options -->
+                <div class="form-sidebar">
+                    <div class="sidebar-section">
+                        <h3 class="green-title">RECIPIENTS</h3>
+                        <div class="checkbox-group" id="departments">
+                            <label><input type="checkbox" value="OGM"> <span>OGM</span></label>
+                            <label><input type="checkbox" value="CPD"> <span>CPD</span></label>
+                            <label><input type="checkbox" value="DAS"> <span>DAS</span></label>
+                            <label><input type="checkbox" value="BAC"> <span>BAC</span></label>
+                            <label><input type="checkbox" value="FSD"> <span>FSD</span></label>
+                            <label><input type="checkbox" value="HR"> <span>HR</span></label>
+                            <label><input type="checkbox" value="ISD"> <span>ISD</span></label>
+                            <label><input type="checkbox" value="AUD"> <span>AUD</span></label>
+                            <label><input type="checkbox" value="TSD"> <span>TSD</span></label>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section mt-4">
+                        <h3 class="green-title">ACTION CODE</h3>
+                        <div class="checkbox-group" id="codes">
+                            <label><input type="checkbox" value="1 MOA"> <span>1 MOA</span></label>
+                            <label><input type="checkbox" value="2 Take Action"> <span>2 Take Action</span></label>
+                            <label><input type="checkbox" value="3 Budget"> <span>3 Budget</span></label>
+                            <label><input type="checkbox" value="4 Confidential"> <span>4 Confidential</span></label>
+                            <label><input type="checkbox" value="5 Normal"> <span>5 Normal</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECEIVE -->
+        <section id="receiveSection" class="page" style="display:none;">
+            <h1>Receive Department Page</h1>
+
+            <div class="searchbar-container">
+                <input id="searchInput" type="text" placeholder="Search: Date / Code / Name / Sent" />
+                <button id="clearSearch">Clear</button>
+            </div>
+
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Sent</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Code</th>
+                        <th>Name/Description</th>
+                        <th>PDF File</th>
+                        <th>Status</th>
+                        <th>Receiver</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="receiveTableBody"></tbody>
+            </table>
+        </section>
+
+        <!-- TRACK -->
+        <section id="trackSection" class="page" style="display:none;">
+            <h1>Track Department Page</h1>
+
+            <div class="searchbar-container">
+                <input id="trackSearchInput" type="text" placeholder="Search tracking records..." />
+                <button id="trackClearSearch">Clear</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="data-table" id="trackTable">
+                    <thead>
+                        <tr>
+                            <th>Tracking Code</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Code</th>
+                            <th>Name/Description</th>
+                            <th>PDF File</th>
+                            <th>Status</th>
+                            <th>Receiver</th>
+                            <th>Received</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trackTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ARCHIVE -->
+        <section id="archiveSection" class="page" style="display:none;">
+            <header class="archive-header">
+                <h1>Archive Department</h1>
+
+                <div class="archive-controls">
+                    <!-- Main Text Search -->
+                    <div class="search-wrapper">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="archiveSearch" placeholder="Search by Code, Name, Department..." />
+                    </div>
+
+                    <!-- Date Filters -->
+                    <div class="date-filters">
+                        <select id="archiveFilterMonth">
+                            <option value="">Month</option>
+                            <option value="1">Jan</option>
+                            <option value="2">Feb</option>
+                            <option value="3">Mar</option>
+                            <option value="4">Apr</option>
+                            <option value="5">May</option>
+                            <option value="6">Jun</option>
+                            <option value="7">Jul</option>
+                            <option value="8">Aug</option>
+                            <option value="9">Sep</option>
+                            <option value="10">Oct</option>
+                            <option value="11">Nov</option>
+                            <option value="12">Dec</option>
+                        </select>
+                        <input type="number" id="archiveFilterDay" placeholder="Day (DD)" min="1" max="31" />
+                        <input type="number" id="archiveFilterYear" placeholder="Year (YYYY)" min="2000" />
+
+                        <button id="clearArchiveFilters" title="Clear Filters" class="btn-clear">✖</button>
+                    </div>
+                </div>
+            </header>
+
+            <section class="table-section">
+                <h2>Receive Archive</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Tracking Code</th>
+                            <th>Sender</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Code</th>
+                            <th>Name/Description</th>
+                            <th>PDF File</th>
+                            <th>Status</th>
+                            <th>Archived Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receiveArchiveTableBody"></tbody>
+                </table>
+            </section>
+        </section>
+
+        <!-- NOTIFICATION -->
+        <section id="notificationSection" class="page" style="display:none;">
+            <h2>Notifications</h2>
+            <ul class="notification-list">
+                <li class="notification-item unread" data-link="receiveSection">
+                    <span class="message">New leave request from J. Santos</span>
+                    <span class="time">2025-11-24 14:30</span>
+                </li>
+                <li class="notification-item read" data-link="trackSection">
+                    <span class="message">Invoice approved for Project Borealis</span>
+                    <span class="time">2025-11-23 10:05</span>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- THEME SETTINGS MODAL -->
+    <div id="themeModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Theme Settings</h2>
+                <button class="close-modal" type="button">&times;</button>
+            </div>
+
+            <div class="theme-options">
+                <button class="theme-btn" data-theme="light" type="button">Light</button>
+                <button class="theme-btn" data-theme="dark" type="button">Dark</button>
+                <button class="theme-btn" data-theme="custom" type="button">Custom</button>
+            </div>
+
+            <div id="customSettings">
+                <div class="input-group">
+                    <label>Background Image</label>
+                    <input type="file" id="customBgInput" accept="image/*">
+                </div>
+
+                <div class="input-group">
+                    <label>Text Color (All Text)</label>
+                    <div class="color-input-wrapper">
+                        <input type="color" id="customTextColor" value="#ffffff">
+                        <span id="colorValue">#ffffff</span>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <button id="applyCustomThemeBtn" class="btn"
+                        style="width:100%; background: var(--accent); color: white;">Apply Custom Theme</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.2/TweenLite.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/1.18.2/EasePack.min.js"></script>
+
+    <script src="department.js"></script>
+</body>
+
+</html>
